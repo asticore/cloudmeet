@@ -170,7 +170,7 @@ export async function createCalendarEvent(
 			};
 		};
 	},
-	calendarId: string = process.env.GOOGLE_CALENDAR_ID || 'primary'
+	calendarId: string = 'primary'
 ): Promise<CalendarEvent> {
 	const response = await fetch(
 		`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events?conferenceDataVersion=1`,
@@ -205,7 +205,7 @@ export async function updateCalendarEvent(
 		end: { dateTime: string; timeZone: string };
 		status: string;
 	}>,
-	calendarId: string = process.env.GOOGLE_CALENDAR_ID || 'primary'
+	calendarId: string = 'primary'
 ): Promise<CalendarEvent> {
 	const response = await fetch(
 		`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${eventId}`,
@@ -233,7 +233,7 @@ export async function updateCalendarEvent(
 export async function cancelCalendarEvent(
 	accessToken: string,
 	eventId: string,
-	calendarId: string = process.env.GOOGLE_CALENDAR_ID || 'primary'
+	calendarId: string = 'primary'
 ): Promise<void> {
 	const response = await fetch(
 		`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${eventId}`,
